@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchaseableInfo" load_steps=3 format=3 uid="uid://cksnt63mai17q"]
+
+[ext_resource type="Texture2D" uid="uid://847mtoclpvea" path="res://resources/boat5.png" id="1_8u60y"]
+[ext_resource type="Script" path="res://scripts/UI/purchaseable_info.gd" id="2_y7t2y"]
+
+[resource]
+script = ExtResource("2_y7t2y")
+item = 0
+item_index = 4
+name = "SS Too Much Money"
+image = ExtResource("1_8u60y")
+price = 1000

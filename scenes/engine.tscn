@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://dwcwhniss2eit"]
+
+[ext_resource type="Texture2D" uid="uid://dk1hhfwn2bjio" path="res://resources/engine.png" id="1_v6hm4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6yw5"]
+atlas = ExtResource("1_v6hm4")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjd6o"]
+atlas = ExtResource("1_v6hm4")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yr3f"]
+atlas = ExtResource("1_v6hm4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktc4a"]
+atlas = ExtResource("1_v6hm4")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mmvlv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6yw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjd6o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yr3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktc4a")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 20.0
+}]
+
+[node name="Engine" type="AnimatedSprite2D"]
+visible = false
+position = Vector2(2.08165e-12, 2.08165e-12)
+sprite_frames = SubResource("SpriteFrames_mmvlv")
+animation = &"walk"
+autoplay = "default"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchaseableInfo" load_steps=3 format=3 uid="uid://bdswjlcsewgdx"]
+
+[ext_resource type="Texture2D" uid="uid://hyqooqr08juf" path="res://resources/boat4.png" id="1_q4x6i"]
+[ext_resource type="Script" path="res://scripts/UI/purchaseable_info.gd" id="2_8n0ew"]
+
+[resource]
+script = ExtResource("2_8n0ew")
+item = 0
+item_index = 3
+name = "Pirate Ship"
+image = ExtResource("1_q4x6i")
+price = 250

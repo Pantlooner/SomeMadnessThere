@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://buorqsycx14m6"]
+
+[ext_resource type="Script" path="res://scripts/boat.gd" id="1_lsk2p"]
+[ext_resource type="PackedScene" uid="uid://m0a5riun0csx" path="res://scenes/player.tscn" id="2_mcbln"]
+[ext_resource type="PackedScene" uid="uid://dwcwhniss2eit" path="res://scenes/engine.tscn" id="4_8q5fu"]
+[ext_resource type="PackedScene" uid="uid://w7iqssjoo6mr" path="res://scenes/paddle.tscn" id="5_l60mm"]
+[ext_resource type="PackedScene" uid="uid://bx37bkbrxsdt2" path="res://scenes/Boats/sail.tscn" id="6_l6d65"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cv64n"]
+
+[node name="Boat" type="RigidBody2D"]
+collision_layer = 0
+collision_mask = 0
+can_sleep = false
+script = ExtResource("1_lsk2p")
+
+[node name="Player" parent="." instance=ExtResource("2_mcbln")]
+z_index = -1
+position = Vector2(2.08165e-12, 2.08165e-12)
+
+[node name="Sail" parent="." instance=ExtResource("6_l6d65")]
+visible = false
+z_index = -2
+animation = &"Sail1"
+frame_progress = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_cv64n")
+
+[node name="Engine" parent="." instance=ExtResource("4_8q5fu")]
+
+[node name="Sprite2D" parent="." instance=ExtResource("5_l60mm")]
+visible = false
+z_index = 1
+
+[node name="PaddleCooldown" type="Timer" parent="."]
+wait_time = 1.5
+
+[connection signal="timeout" from="PaddleCooldown" to="." method="_on_paddle_cooldown_timeout"]

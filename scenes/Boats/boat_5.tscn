@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://dlg1lfk5jfbqe"]
+
+[ext_resource type="Script" path="res://scripts/boat_skeleton.gd" id="1_j4s22"]
+[ext_resource type="Resource" uid="uid://cgd1wcphi5o6a" path="res://scenes/Boats/boat_5.tres" id="2_pnjfr"]
+[ext_resource type="Texture2D" uid="uid://847mtoclpvea" path="res://resources/boat5.png" id="2_qdsyx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aynou"]
+atlas = ExtResource("2_qdsyx")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jt6v1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aynou")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Boat5" type="Node2D"]
+script = ExtResource("1_j4s22")
+boat_stats = ExtResource("2_pnjfr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(2.08165e-12, 2.08165e-12)
+sprite_frames = SubResource("SpriteFrames_jt6v1")
+offset = Vector2(40, 70)
+
+[node name="PlayerPoint" type="Node2D" parent="."]
+position = Vector2(-8, -100)
+
+[node name="EnginePoint" type="Node2D" parent="."]
+position = Vector2(-133, -17)
+
+[node name="MastPoint" type="Node2D" parent="."]
+position = Vector2(203, -70)

@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3 uid="uid://chtyym4u6gk30"]
+
+[ext_resource type="Script" path="res://scripts/UI/start_menu.gd" id="1_a1qfe"]
+[ext_resource type="FontFile" uid="uid://b4p3onw3rgrh3" path="res://resources/FogleHunterRegular-gJ15.ttf" id="2_y803j"]
+[ext_resource type="Texture2D" uid="uid://bju8kuxaykmo8" path="res://resources/TitleScreen.png" id="3_dc8cw"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a1qfe")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_dc8cw")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 376.0
+offset_right = 679.0
+offset_bottom = 471.0
+theme_override_fonts/font = ExtResource("2_y803j")
+theme_override_font_sizes/font_size = 48
+text = "Set Sail!"
+
+[node name="Mute" type="Button" parent="."]
+layout_mode = 0
+offset_left = 517.0
+offset_top = 576.0
+offset_right = 620.0
+offset_bottom = 607.0
+text = "Mute: Off"
+
+[node name="FlashingLights" type="Button" parent="."]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 509.0
+offset_right = 649.0
+offset_bottom = 540.0
+text = "Flashing Lights: On"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Mute" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="FlashingLights" to="." method="_on_button_3_pressed"]

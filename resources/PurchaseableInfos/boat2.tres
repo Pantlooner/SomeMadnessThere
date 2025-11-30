@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchaseableInfo" load_steps=3 format=3 uid="uid://ccxf17psps7tq"]
+
+[ext_resource type="Texture2D" uid="uid://c5yexwvc5j8uo" path="res://resources/boat3.png" id="1_ts1m3"]
+[ext_resource type="Script" path="res://scripts/UI/purchaseable_info.gd" id="2_scof5"]
+
+[resource]
+script = ExtResource("2_scof5")
+item = 0
+item_index = 2
+name = "Canoe"
+image = ExtResource("1_ts1m3")
+price = 100

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BoatStats" load_steps=2 format=3 uid="uid://cqo5rudw1e0x0"]
+
+[ext_resource type="Script" path="res://scripts/boat_stats.gd" id="1_d88sl"]
+
+[resource]
+script = ExtResource("1_d88sl")
+mass = 1.0
+righting_coeff = 0.08
+tipping_coeff = 0.3
+tilt_control = 0.6
+water_tilt_force_coeff = 0.3
+upright_range = 0.25

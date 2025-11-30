@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchaseableInfo" load_steps=3 format=3 uid="uid://cfjpce04t3g5j"]
+
+[ext_resource type="Texture2D" uid="uid://c6s5uvex6dafe" path="res://resources/EngineStatic.png" id="1_vt4p7"]
+[ext_resource type="Script" path="res://scripts/UI/purchaseable_info.gd" id="2_4arvh"]
+
+[resource]
+script = ExtResource("2_4arvh")
+item = 2
+item_index = 1
+name = "Engine"
+image = ExtResource("1_vt4p7")
+price = 100

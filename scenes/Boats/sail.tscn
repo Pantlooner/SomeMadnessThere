@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://bx37bkbrxsdt2"]
+
+[ext_resource type="Texture2D" uid="uid://dkqoxf74stvfe" path="res://resources/sail1.png" id="1_5ax0c"]
+[ext_resource type="Texture2D" uid="uid://ctfkq7yjkebov" path="res://resources/sail2.png" id="2_r8wf5"]
+[ext_resource type="Texture2D" uid="uid://c2sxgq6qiqcy1" path="res://resources/sail3.png" id="3_07bdo"]
+[ext_resource type="Texture2D" uid="uid://vrohkcm6fgxt" path="res://resources/sail4.png" id="4_hxer4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j025"]
+atlas = ExtResource("1_5ax0c")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8srp"]
+atlas = ExtResource("2_r8wf5")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nva6e"]
+atlas = ExtResource("3_07bdo")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kh6i3"]
+atlas = ExtResource("4_hxer4")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57j3n"]
+atlas = ExtResource("4_hxer4")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h861m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3j025")
+}],
+"loop": true,
+"name": &"Sail1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q8srp")
+}],
+"loop": true,
+"name": &"Sail2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nva6e")
+}],
+"loop": true,
+"name": &"Sail3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kh6i3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57j3n")
+}],
+"loop": true,
+"name": &"Sail4",
+"speed": 100.0
+}]
+
+[node name="Sail" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_h861m")
+animation = &"Sail4"
+frame_progress = 0.6785
+offset = Vector2(5, -50)

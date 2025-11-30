@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchaseableInfo" load_steps=3 format=3 uid="uid://17gdhiy0nc3p"]
+
+[ext_resource type="Texture2D" uid="uid://tb60cex7qbrv" path="res://resources/sail4static.png" id="1_x8u7o"]
+[ext_resource type="Script" path="res://scripts/UI/purchaseable_info.gd" id="2_o6i4l"]
+
+[resource]
+script = ExtResource("2_o6i4l")
+item = 1
+item_index = 4
+name = "Chopper"
+image = ExtResource("1_x8u7o")
+price = 200

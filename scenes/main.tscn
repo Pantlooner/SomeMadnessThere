@@ -1,0 +1,118 @@
+[gd_scene load_steps=20 format=3 uid="uid://bnhb4qh460m6g"]
+
+[ext_resource type="PackedScene" uid="uid://bigysa6svg0k7" path="res://ocean.tscn" id="2_oq4os"]
+[ext_resource type="PackedScene" uid="uid://chtyym4u6gk30" path="res://scenes/UI/main_menu.tscn" id="3_3bs1y"]
+[ext_resource type="PackedScene" uid="uid://cy0yf3mhfq8w7" path="res://scenes/UI/shop.tscn" id="3_mjgb6"]
+[ext_resource type="Script" path="res://scripts/camera_controller.gd" id="4_6wdsl"]
+[ext_resource type="Texture2D" uid="uid://cjt06hbh1l61g" path="res://resources/background.png" id="5_0lqjg"]
+[ext_resource type="Texture2D" uid="uid://fc5u44psyvkd" path="res://resources/clouds.png" id="6_j3twb"]
+[ext_resource type="Texture2D" uid="uid://by7xsb5l5uxen" path="res://resources/white_dot.png" id="7_8vuc7"]
+[ext_resource type="AudioStream" uid="uid://djttg1lw616gu" path="res://resources/Audio/heavy-thunder-sound-effect-no-copyright-338980.mp3" id="8_6a2ea"]
+[ext_resource type="Script" path="res://scripts/random_audio_player.gd" id="9_71phx"]
+[ext_resource type="AudioStream" uid="uid://d0tjarhyx6hcg" path="res://resources/Audio/loud-thunder-192165.mp3" id="10_xwx64"]
+[ext_resource type="AudioStream" uid="uid://cy1deirvpesdw" path="res://resources/Audio/thunder-strike-wav-321628.mp3" id="11_mcm6f"]
+[ext_resource type="AudioStream" uid="uid://bs6uh052y2kpa" path="res://resources/Audio/near_tip1.wav" id="12_fstf3"]
+[ext_resource type="AudioStream" uid="uid://cpusat8urtuf1" path="res://resources/Audio/set_sail.mp3" id="12_hlque"]
+[ext_resource type="AudioStream" uid="uid://k2uerc6r0omt" path="res://resources/Audio/soon-may-the-wellerman-come-traditional-whaler-song-shanty-2943.mp3" id="12_mewsy"]
+[ext_resource type="AudioStream" uid="uid://dpelvwttmccwn" path="res://resources/Audio/near_tip2.wav" id="13_d0ism"]
+[ext_resource type="AudioStream" uid="uid://uajju2fln6wj" path="res://resources/Audio/cash-register-purchase-87313.mp3" id="13_mg4ws"]
+[ext_resource type="AudioStream" uid="uid://egx54rxp18fh" path="res://resources/Audio/Troubadeck 32 Perserverance.ogg" id="13_x2wtb"]
+[ext_resource type="AudioStream" uid="uid://dxc6s2y3duiv" path="res://resources/Audio/near_tip3.wav" id="14_87a11"]
+[ext_resource type="AudioStream" uid="uid://dd81pdkmodmtw" path="res://resources/Audio/near_tip4.wav" id="15_walfb"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Ocean" parent="." instance=ExtResource("2_oq4os")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MainMenu" parent="CanvasLayer" instance=ExtResource("3_3bs1y")]
+
+[node name="Shop" parent="CanvasLayer" instance=ExtResource("3_mjgb6")]
+visible = false
+
+[node name="CameraHolder" type="Node2D" parent="."]
+
+[node name="CameraTarget" type="Node2D" parent="CameraHolder"]
+position = Vector2(2.08165e-12, 2.08165e-12)
+
+[node name="Camera2D" type="Camera2D" parent="CameraHolder"]
+offset = Vector2(345.6, -194.4)
+position_smoothing_enabled = true
+script = ExtResource("4_6wdsl")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+offset = Vector2(-200, 2.08165e-12)
+transform = Transform2D(1, 0, 0, 1, -200, 2.08165e-12)
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1650, 2.08165e-12)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(-82, -69)
+scale = Vector2(3.28906, 1.58008)
+texture = ExtResource("5_0lqjg")
+centered = false
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(2000, 2.08165e-12)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+position = Vector2(821, 184)
+scale = Vector2(2.02539, 2.4375)
+texture = ExtResource("6_j3twb")
+
+[node name="RainHolder" type="Node2D" parent="."]
+position = Vector2(0, 287)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="RainHolder"]
+z_index = -14
+position = Vector2(650, -1000)
+amount = 1000
+lifetime = 20.0
+texture = ExtResource("7_8vuc7")
+emission_shape = 3
+emission_rect_extents = Vector2(800, 1)
+particle_flag_align_y = true
+direction = Vector2(2.08165e-12, 1)
+spread = 0.0
+gravity = Vector2(2.08165e-12, 500)
+initial_velocity_min = 1000.0
+initial_velocity_max = 1000.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+
+[node name="ThunderPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+stream = ExtResource("8_6a2ea")
+script = ExtResource("9_71phx")
+random_sfx = Array[AudioStream]([ExtResource("8_6a2ea"), ExtResource("10_xwx64"), ExtResource("11_mcm6f")])
+
+[node name="OceanPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+
+[node name="RainPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+stream = ExtResource("12_mewsy")
+volume_db = -4.0
+
+[node name="ShopPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+stream = ExtResource("13_x2wtb")
+
+[node name="NarratorPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+stream = ExtResource("12_hlque")
+
+[node name="ShopChingPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+stream = ExtResource("13_mg4ws")
+
+[node name="PlayerPlayer" type="AudioStreamPlayer2D" parent="RainHolder"]
+position = Vector2(0, -287)
+volume_db = -16.0
+script = ExtResource("9_71phx")
+random_sfx = Array[AudioStream]([ExtResource("12_fstf3"), ExtResource("13_d0ism"), ExtResource("14_87a11"), ExtResource("15_walfb")])

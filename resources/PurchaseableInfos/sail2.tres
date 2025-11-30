@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PurchaseableInfo" load_steps=3 format=3 uid="uid://dtg3gmyqm13e2"]
+
+[ext_resource type="Texture2D" uid="uid://ctfkq7yjkebov" path="res://resources/sail2.png" id="1_wi4nc"]
+[ext_resource type="Script" path="res://scripts/UI/purchaseable_info.gd" id="2_bi0t5"]
+
+[resource]
+script = ExtResource("2_bi0t5")
+item = 1
+item_index = 2
+name = "Sturdy Sail"
+image = ExtResource("1_wi4nc")
+price = 50
